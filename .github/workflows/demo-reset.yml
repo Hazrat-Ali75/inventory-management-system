@@ -1,0 +1,43 @@
+name: Reset Demo Database
+
+on:
+  schedule:
+    # Reset the demo environment daily at 00:00 UTC (06:00 BDT)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  reset-demo:
+    runs-on: ubuntu-latest
+    # Skip scheduled runs cleanly until DEMO_DATABASE_URL secret is configured
+    if: ${{ github.event_name == 'workflow_dispatch' || secrets.DEMO_DATABASE_URL != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply pending migrations
+        run: npm run db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+
+      - name: Reset and re-seed demo dataset
+        run: npm run db:reset:demo
+        env:
+          DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+          ALLOW_DEMO_RESET: 'true'
+          SEED_ADMIN_EMAIL: ${{ vars.DEMO_ADMIN_EMAIL || 'admin@inventory.local' }}
+          SEED_ADMIN_PASSWORD: ${{ secrets.DEMO_ADMIN_PASSWORD || 'Admin1234!' }}
+          DEMO_MANAGER_EMAIL: ${{ vars.DEMO_MANAGER_EMAIL || 'manager@inventory.local' }}
+          DEMO_MANAGER_PASSWORD: ${{ secrets.DEMO_MANAGER_PASSWORD || 'Manager1234!' }}
+          DEMO_STAFF_EMAIL: ${{ vars.DEMO_STAFF_EMAIL || 'staff@inventory.local' }}
+          DEMO_STAFF_PASSWORD: ${{ secrets.DEMO_STAFF_PASSWORD || 'Staff1234!' }}

@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+apps/api/dist
+apps/web/.next
+apps/web/playwright-report
+apps/web/test-results
+uploads
+coverage
+*.tsbuildinfo

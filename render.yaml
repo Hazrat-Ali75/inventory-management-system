@@ -1,0 +1,51 @@
+# Render Blueprint for deploying the NestJS API + Next.js Web app
+# backed by Neon PostgreSQL (or any managed PostgreSQL 16+ database).
+# Web proxies /api/v1 and /uploads to the API via API_PROXY_TARGET so
+# httpOnly auth cookies remain first-party SameSite=Lax.
+
+services:
+  - type: web
+    name: inventory-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w apps/api
+    startCommand: npm run db:migrate && npm run start:prod -w apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: UPLOAD_DIR
+        value: /tmp/inventory-uploads
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL
+        value: 7d
+
+  - type: web
+    name: inventory-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w apps/web
+    startCommand: npx -w apps/web next start -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: /api/v1
+      - key: API_PROXY_TARGET
+        fromService:
+          type: web
+          name: inventory-api
+          property: hostport
