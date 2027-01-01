@@ -22,7 +22,6 @@ import {
   productSuppliers,
   purchaseOrderItems,
   purchaseOrders,
-  refreshTokens,
   salesOrderItems,
   salesOrders,
   stockMovements,
@@ -82,20 +81,24 @@ async function seedDemo(): Promise<void> {
 
     await db.transaction(async (tx) => {
       if (shouldReset) {
-        await tx.delete(auditLogs);
-        await tx.delete(stockMovements);
-        await tx.delete(salesOrderItems);
-        await tx.delete(salesOrders);
-        await tx.delete(goodsReceipts);
-        await tx.delete(purchaseOrderItems);
-        await tx.delete(purchaseOrders);
-        await tx.delete(productSuppliers);
-        await tx.delete(products);
-        await tx.delete(suppliers);
-        await tx.delete(categories);
-        await tx.delete(invoiceCounters);
-        await tx.delete(refreshTokens);
-        await tx.delete(users);
+        await tx.execute(
+          sql.raw(`TRUNCATE TABLE
+            "audit_logs",
+            "stock_movements",
+            "sales_order_items",
+            "sales_orders",
+            "goods_receipts",
+            "purchase_order_items",
+            "purchase_orders",
+            "product_suppliers",
+            "products",
+            "suppliers",
+            "categories",
+            "invoice_counters",
+            "refresh_tokens",
+            "users"
+          RESTART IDENTITY CASCADE`),
+        );
       }
 
       // 1. Users (admin, manager, staff)
