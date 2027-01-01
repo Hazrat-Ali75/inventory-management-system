@@ -1,0 +1,250 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="ims-use-case" name="Use Case Diagram">
+    <mxGraphModel adaptiveColors="auto" dx="1420" dy="1420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1460">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;Inventory Management System — UML Use Case Diagram&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#0F172A;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="760" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="actor_staff" value="Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EEF4FF;strokeColor=#2563EB;strokeWidth=1.8;fontStyle=1;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="290" width="46" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="actor_manager" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E7F6EC;strokeColor=#16A34A;strokeWidth=1.8;fontStyle=1;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="830" width="46" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="actor_admin" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F3EEFF;strokeColor=#7C3AED;strokeWidth=1.8;fontStyle=1;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1200" width="46" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gen_mgr_staff" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#1E293B;strokeWidth=1.8;defaultLabelBackgroundColor=page;" edge="1" source="actor_manager" target="actor_staff" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gen_adm_mgr" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#1E293B;strokeWidth=1.8;defaultLabelBackgroundColor=page;" edge="1" source="actor_admin" target="actor_manager" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sys_boundary" value="Inventory Management System" style="swimlane;startSize=38;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#0F172A;html=1;collapsible=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="290" y="64" width="1020" height="1330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_auth" value="Sign In &amp; Manage Session" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="54" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_view_products" value="View Products &amp; Stock History" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="132" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_low_stock" value="View Low-Stock Alerts" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="210" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_draft_sales" value="Manage Draft Sales Orders" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="288" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_confirm_sale" value="Confirm Sales Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="366" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_manual_stock" value="Record Manual Stock In / Out" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="444" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_receive_po" value="Receive Purchased Goods" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#5B82C9;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="522" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_adjust_stock" value="Adjust Stock After Count" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="622" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_cancel_sale" value="Cancel Confirmed Sales Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="700" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_manage_products" value="Manage Products &amp; Categories" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="788" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_manage_suppliers" value="Manage Suppliers" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="886" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_manage_po" value="Manage Purchase Orders" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="968" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_reports" value="View Dashboard &amp; Reports" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#4D9B6A;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="1050" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_manage_users" value="Manage Users &amp; Roles" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3EEFF;strokeColor=#8B6FD1;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="1152" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_audit_log" value="View &amp; Filter Audit Logs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3EEFF;strokeColor=#8B6FD1;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="50" y="1234" width="230" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_search_filter" value="Search &amp; Filter Catalog" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="132" width="215" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_print_invoice" value="View &amp; Print Invoice" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="294" width="215" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_gen_invoice" value="Generate Sequential Invoice" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#D9A036;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="382" width="215" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_update_stock" value="Update Stock Ledger" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#D9A036;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;fontStyle=1;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="562" width="215" height="62" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_upload_image" value="Upload Product Image" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="752" width="215" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_archive_product" value="Archive Product" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="822" width="215" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_link_supplier" value="Link Products to Supplier" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="892" width="215" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_close_po" value="Close Partly Received PO" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="968" width="215" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_export_csv" value="Export Report to CSV" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.4;fontColor=#1E293B;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="430" y="1050" width="215" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc_log_audit" value="Record Immutable Audit Entry" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#D9A036;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="765" y="562" width="215" height="62" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note_rules" value="&lt;b&gt;Key Domain &amp;amp; Security Rules&lt;/b&gt;&lt;br&gt;• Role inheritance: Admin → Manager → Staff.&lt;br&gt;• Staff views omit cost price &amp;amp; stock value.&lt;br&gt;• Stock quantity never drops below 0 (atomic lock).&lt;br&gt;• Goods receipt uses idempotency keys.&lt;br&gt;• Receipt recalculates weighted average cost.&lt;br&gt;• All write actions log immutable audit entries." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#FFF9DB;strokeColor=#D9B84E;fontColor=#334155;fontSize=11;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=10;" vertex="1" parent="sys_boundary">
+          <mxGeometry x="730" y="680" width="260" height="175" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_search" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_search_filter" target="uc_view_products" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_print_inv" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_print_invoice" target="uc_confirm_sale" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_gen_inv" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_confirm_sale" target="uc_gen_invoice" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_confirm_stock" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_confirm_sale" target="uc_update_stock" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_manual_stock" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_manual_stock" target="uc_update_stock" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_receive_stock" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_receive_po" target="uc_update_stock" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_adjust_stock" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_adjust_stock" target="uc_update_stock" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_cancel_stock" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_cancel_sale" target="uc_update_stock" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inc_stock_audit" value="«include»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#B45309;fontColor=#92400E;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_update_stock" target="uc_log_audit" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_upload_img" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_upload_image" target="uc_manage_products" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_archive_prod" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_archive_product" target="uc_manage_products" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_link_sup" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_link_supplier" target="uc_manage_suppliers" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_close_po" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_close_po" target="uc_manage_po" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_csv" value="«extend»" style="dashed=1;dashPattern=6 4;endArrow=open;endSize=10;html=1;strokeColor=#475569;fontColor=#334155;fontSize=11;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="uc_export_csv" target="uc_reports" parent="sys_boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_s1" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_auth" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s2" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_view_products" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s3" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_low_stock" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s4" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_draft_sales" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s5" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_confirm_sale" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s6" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_manual_stock" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_s7" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_staff" target="uc_receive_po" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_m1" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_adjust_stock" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_m2" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_cancel_sale" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_m3" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_manage_products" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_m4" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_manage_suppliers" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_m5" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_manage_po" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_m6" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_manager" target="uc_reports" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_a1" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_admin" target="uc_manage_users" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_a2" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;" edge="1" source="actor_admin" target="uc_audit_log" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend_box" value="&lt;b&gt;UML 2.5 Legend&lt;/b&gt;&lt;br&gt;───  Association (Actor ↔ Use Case)&lt;br&gt;──▷  Generalization (Inherits parent role)&lt;br&gt;- - &amp;gt;  «include» (Base → Mandatory sub-case)&lt;br&gt;- - &amp;gt;  «extend» (Optional → Base use case)&lt;br&gt;&lt;br&gt;&lt;b&gt;Color Coding:&lt;/b&gt;&lt;br&gt;Blue: Staff (All) · Green: Manager+&lt;br&gt;Purple: Admin · Amber: Shared Included" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.2;fontColor=#334155;fontSize=11;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="25" y="1315" width="240" height="145" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
