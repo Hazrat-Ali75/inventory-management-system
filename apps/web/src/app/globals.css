@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f1f5f9;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans Bengali",
+    "Hind Siliguri",
+    Roboto,
+    sans-serif;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Global dark-mode surface, border, and typography consistency across all screens.
+   Excluded inside [data-sidebar="true"] (always-dark sidebar) and when printing invoices. */
+@media screen {
+  .dark [data-app-content="true"] .bg-white,
+  .dark [data-login-root="true"] .bg-white {
+    background-color: #0f172a;
+  }
+
+  .dark [data-app-content="true"] .bg-slate-50,
+  .dark [data-app-content="true"] .bg-slate-50\/50,
+  .dark [data-app-content="true"] .bg-slate-50\/70,
+  .dark [data-login-root="true"] {
+    background-color: #020617;
+  }
+
+  .dark [data-app-content="true"] thead.bg-slate-50,
+  .dark [data-app-content="true"] tfoot.bg-slate-50\/70,
+  .dark [data-app-content="true"] footer.bg-slate-50\/50,
+  .dark [data-app-content="true"] .bg-slate-100 {
+    background-color: #1e293b;
+  }
+
+  .dark [data-app-content="true"] .border-slate-200,
+  .dark [data-app-content="true"] .border-slate-300,
+  .dark [data-login-root="true"] .border-slate-200,
+  .dark [data-login-root="true"] .border-slate-300 {
+    border-color: #1e293b;
+  }
+
+  .dark [data-app-content="true"] .border-slate-100,
+  .dark [data-login-root="true"] .border-slate-100 {
+    border-color: rgba(51, 65, 85, 0.55);
+  }
+
+  .dark [data-app-content="true"] .divide-slate-200 > :not(:last-child),
+  .dark [data-app-content="true"] .divide-slate-100 > :not(:last-child) {
+    border-color: #1e293b;
+  }
+
+  .dark [data-app-content="true"] .text-slate-900,
+  .dark [data-login-root="true"] .text-slate-900 {
+    color: #f8fafc;
+  }
+
+  .dark [data-app-content="true"] .text-slate-800,
+  .dark [data-app-content="true"] .text-slate-700,
+  .dark [data-login-root="true"] .text-slate-700 {
+    color: #e2e8f0;
+  }
+
+  .dark [data-app-content="true"] .text-slate-600,
+  .dark [data-login-root="true"] .text-slate-600 {
+    color: #cbd5e1;
+  }
+
+  .dark [data-app-content="true"] .text-slate-500,
+  .dark [data-login-root="true"] .text-slate-500 {
+    color: #94a3b8;
+  }
+
+  .dark [data-app-content="true"] .hover\:bg-slate-50:hover,
+  .dark [data-app-content="true"] .hover\:bg-slate-50\/70:hover,
+  .dark [data-app-content="true"] .hover\:bg-slate-100:hover {
+    background-color: rgba(30, 41, 59, 0.7);
+  }
+
+  .dark [data-app-content="true"] input,
+  .dark [data-app-content="true"] select,
+  .dark [data-app-content="true"] textarea,
+  .dark [data-login-root="true"] input,
+  .dark [data-login-root="true"] select {
+    background-color: #020617;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+
+  .dark [data-app-content="true"] input::placeholder,
+  .dark [data-app-content="true"] textarea::placeholder,
+  .dark [data-login-root="true"] input::placeholder {
+    color: #64748b;
+  }
+
+  .dark [data-app-content="true"] .bg-slate-900,
+  .dark [data-login-root="true"] .bg-slate-900 {
+    background-color: #4f46e5;
+    color: #ffffff;
+  }
+
+  .dark [data-app-content="true"] .hover\:bg-slate-800:hover,
+  .dark [data-login-root="true"] .hover\:bg-slate-800:hover {
+    background-color: #4338ca;
+  }
+
+  /* Soft badge / alert surfaces in dark mode */
+  .dark [data-app-content="true"] .bg-amber-50,
+  .dark [data-app-content="true"] .bg-amber-50\/40 {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+
+  .dark [data-app-content="true"] .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+
+  .dark [data-app-content="true"] .text-amber-800,
+  .dark [data-app-content="true"] .text-amber-700 {
+    color: #fcd34d;
+  }
+
+  .dark [data-app-content="true"] .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.14);
+  }
+
+  .dark [data-app-content="true"] .border-emerald-200 {
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  .dark [data-app-content="true"] .text-emerald-800,
+  .dark [data-app-content="true"] .text-emerald-700 {
+    color: #6ee7b7;
+  }
+
+  .dark [data-app-content="true"] .bg-red-50,
+  .dark [data-login-root="true"] .bg-red-50 {
+    background-color: rgba(239, 68, 68, 0.15);
+  }
+
+  .dark [data-app-content="true"] .border-red-200,
+  .dark [data-login-root="true"] .border-red-200 {
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+
+  .dark [data-app-content="true"] .text-red-700,
+  .dark [data-login-root="true"] .text-red-700 {
+    color: #fca5a5;
+  }
+
+  .dark [data-app-content="true"] .bg-indigo-50 {
+    background-color: rgba(99, 102, 241, 0.16);
+  }
+
+  .dark [data-app-content="true"] .bg-sky-50 {
+    background-color: rgba(14, 165, 233, 0.16);
+  }
+}
